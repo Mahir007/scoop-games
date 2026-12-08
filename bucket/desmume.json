@@ -1,0 +1,67 @@
+{
+    "version": "0.9.13",
+    "description": "Nintendo DS emulator with tools for hackers, speedrunners and homebrew debugging",
+    "homepage": "https://desmume.org/",
+    "license": {
+        "identifier": "GPL-2.0-or-later",
+        "url": "https://github.com/TASEmulators/desmume/blob/master/desmume/COPYING"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/TASEmulators/desmume/releases/download/release_0_9_13/desmume-0.9.13-win64.zip",
+            "hash": "cbf710b8e6b29f0904e289a9b9a895548a2d7c7af5a3145c8279b97a69a09276"
+        }
+    },
+    "pre_install": "if (!(Test-Path \"$persist_dir\\desmume.ini\")) { New-Item \"$dir\\desmume.ini\" | Out-Null }",
+    "bin": [
+        [
+            "DeSmuME_0.9.13_x64.exe",
+            "desmume"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "DeSmuME_0.9.13_x64.exe",
+            "DeSmuME"
+        ]
+    ],
+    "persist": [
+        "AviFiles",
+        "Battery",
+        "Cheats",
+        "Firmware",
+        "Lua",
+        "Roms",
+        "Screenshots",
+        "Slot1D",
+        "SoundSamples",
+        "SramImportExport",
+        "States",
+        "StateSlots",
+        "desmume.ini"
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/TASEmulators/desmume/releases/latest",
+        "jsonpath": "$.assets[*].name",
+        "regex": "desmume-([\\d.]+)-win64\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/TASEmulators/desmume/releases/download/release_$underscoreVersion/desmume-$version-win64.zip"
+            }
+        },
+        "bin": [
+            [
+                "DeSmuME_$version_x64.exe",
+                "desmume"
+            ]
+        ],
+        "shortcuts": [
+            [
+                "DeSmuME_$version_x64.exe",
+                "DeSmuME"
+            ]
+        ]
+    }
+}
