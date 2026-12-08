@@ -1,0 +1,64 @@
+{
+    "version": "20261122001905-b549f71",
+    "description": "Nintendo DS emulator with tools for hackers, speedrunners and homebrew debugging (nightly build)",
+    "homepage": "https://desmume.org/",
+    "license": {
+        "identifier": "GPL-2.0-or-later",
+        "url": "https://github.com/TASEmulators/desmume/blob/master/desmume/COPYING"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://nightly.link/TASEmulators/desmume/actions/runs/44966025577/desmume-win-x64.zip",
+            "hash": "10fdf6d68a4addc8652e807b2ae1ba114e650b298a8b861e12e23bc42b70f2da"
+        }
+    },
+    "pre_install": "if (!(Test-Path \"$persist_dir\\desmume.ini\")) { [IO.File]::WriteAllBytes(\"$dir\\desmume.ini\", [byte[]](0xFF, 0xFE)) }",
+    "bin": [
+        [
+            "DeSmuME-VS2022-x64-Release.exe",
+            "desmume-nightly"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "DeSmuME-VS2022-x64-Release.exe",
+            "DeSmuME (nightly)"
+        ]
+    ],
+    "persist": [
+        "AviFiles",
+        "Battery",
+        "Cheats",
+        "Firmware",
+        "Lua",
+        "Roms",
+        "Screenshots",
+        "Slot1D",
+        "SoundSamples",
+        "SramImportExport",
+        "States",
+        "StateSlots",
+        "desmume.ini"
+    ],
+    "checkver": {
+        "github": "https://api.github.com/repos/TASEmulators/desmume/actions/workflows/build_win.yml/runs?branch=master&event=push&status=success&per_page=1",
+        "script": [
+            "$run = (ConvertFrom-Json $page).workflow_runs[0]",
+            "$time = ([datetime]$run.created_at).ToUniversalTime().ToString('yyyyMMddHHmmss')",
+            "Write-Output \"$time $($run.id) $($run.head_sha)\""
+        ],
+        "regex": "(?<time>\\d{14}) (?<run>\\d+) (?<commit>[a-f\\d]{7})",
+        "replace": "${time}-${commit}"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://nightly.link/TASEmulators/desmume/actions/runs/$matchRun/desmume-win-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "https://api.github.com/repos/TASEmulators/desmume/actions/runs/$matchRun/artifacts",
+            "jsonpath": "$.artifacts[?(@.name == 'desmume-win-x64')].digest"
+        }
+    }
+}
